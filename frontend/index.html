@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Mental Health Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="h-full antialiased text-slate-700">
+    <div class="h-full flex flex-col items-center p-4">
+
+        <!-- Main Container -->
+        <div id="app-container"
+            class="w-full max-w-2xl bg-white shadow-xl rounded-2xl flex flex-col h-full overflow-hidden">
+
+            <!-- Navigation -->
+            <nav id="nav-menu" class="bg-gray-800 text-white p-4 hidden">
+                <ul class="flex justify-around text-center">
+                    <li><button data-target="dashboard"
+                            class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-gray-700">Home</button></li>
+                    <li><button data-target="chat"
+                            class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-gray-700">Chat</button></li>
+                    <li><button data-target="assessment"
+                            class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-gray-700">Assessment</button>
+                    </li>
+                    <li><button data-target="appointments"
+                            class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-gray-700">Appointments</button>
+                    </li>
+                    <li><button data-target="resources"
+                            class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-gray-700">Resources</button>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Pages -->
+            <div id="page-container" class="flex-1 overflow-auto p-6">
+
+                <!-- Welcome Page -->
+                <div id="welcome-page"
+                    class="page-content text-center flex flex-col items-center justify-center h-full">
+                    <img src="https://placehold.co/150x150/93c5fd/ffffff?text=MindCare" alt="MindCare Logo"
+                        class="mx-auto mb-6 rounded-full shadow-lg">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">MindCare</h1>
+                    <p class="text-lg text-gray-600 mb-8">Your compassionate digital mental health companion.</p>
+                    <button id="start-btn"
+                        class="bg-blue-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-600 transition-colors">Get
+                        Started</button>
+                    <div id="anonymous-id-display" class="mt-4 text-sm text-gray-500"></div>
+                </div>
+
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-4">Welcome Back, Anonymous!</h2>
+                    <p class="text-slate-600 mb-6">How can we support you today? You can take an assessment, talk to our
+                        AI, or book a session with a counselor.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <button data-target="chat"
+                            class="dashboard-card nav-btn bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105">
+                            <h3 class="font-semibold text-lg">AI Chat</h3>
+                            <p class="text-sm text-slate-500 mt-1">Talk to our AI companion for support.</p>
+                        </button>
+                        <button data-target="assessment"
+                            class="dashboard-card nav-btn bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105">
+                            <h3 class="font-semibold text-lg">Self-Assessment</h3>
+                            <p class="text-sm text-slate-500 mt-1">Check your mental well-being with a quick assessment.
+                            </p>
+                        </button>
+                        <button data-target="appointments"
+                            class="dashboard-card nav-btn bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105">
+                            <h3 class="font-semibold text-lg">Counseling</h3>
+                            <p class="text-sm text-slate-500 mt-1">Book an appointment with a professional counselor.
+                            </p>
+                        </button>
+                        <button data-target="resources"
+                            class="dashboard-card nav-btn bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105">
+                            <h3 class="font-semibold text-lg">Resources</h3>
+                            <p class="text-sm text-slate-500 mt-1">Find articles, tips, and exercises for self-care.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Page -->
+                <div id="chat-page" class="page-content hidden flex flex-col h-full">
+                    <div id="chat-history" class="flex-1 overflow-y-auto mb-4 p-2 bg-slate-100 rounded-xl shadow-inner">
+                        <!-- Chat messages will be appended here -->
+                    </div>
+                    <form id="chat-form" class="flex items-center space-x-2">
+                        <input type="text" id="chat-input" placeholder="Type your message..."
+                            class="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="submit"
+                            class="bg-blue-500 text-white p-3 rounded-full shadow-md hover:bg-blue-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path
+                                    d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 00.149.932A1 1 0 004.99 18h10.02a1 1 0 00.742-1.515l-7-14z" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Assessment Page -->
+                <div id="assessment-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-4">Mental Health Assessment</h2>
+                    <p class="text-slate-600 mb-6">Answer a few questions to get an understanding of your current mental
+                        well-being. Your responses are anonymous.</p>
+                    <form id="assessment-form" class="space-y-6">
+                        <div class="bg-slate-100 p-4 rounded-lg shadow-inner">
+                            <p class="font-semibold mb-3">Over the last 2 weeks, how often have you been bothered by the
+                                following problems?</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700">1. Feeling nervous, anxious,
+                                        or on edge?</label>
+                                    <div class="mt-2 flex justify-around">
+                                        <label><input type="radio" name="anxiety1" value="0" required
+                                                class="form-radio text-blue-600"> Not at all</label>
+                                        <label><input type="radio" name="anxiety1" value="1"
+                                                class="form-radio text-blue-600"> Several days</label>
+                                        <label><input type="radio" name="anxiety1" value="2"
+                                                class="form-radio text-blue-600"> More than half the days</label>
+                                        <label><input type="radio" name="anxiety1" value="3"
+                                                class="form-radio text-blue-600"> Nearly every day</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700">2. Not being able to stop or
+                                        control worrying?</label>
+                                    <div class="mt-2 flex justify-around">
+                                        <label><input type="radio" name="anxiety2" value="0" required
+                                                class="form-radio text-blue-600"> Not at all</label>
+                                        <label><input type="radio" name="anxiety2" value="1"
+                                                class="form-radio text-blue-600"> Several days</label>
+                                        <label><input type="radio" name="anxiety2" value="2"
+                                                class="form-radio text-blue-600"> More than half the days</label>
+                                        <label><input type="radio" name="anxiety2" value="3"
+                                                class="form-radio text-blue-600"> Nearly every day</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-100 p-4 rounded-lg shadow-inner">
+                            <p class="font-semibold mb-3">Over the last 2 weeks, how often have you been bothered by the
+                                following problems?</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700">3. Little interest or
+                                        pleasure in doing things?</label>
+                                    <div class="mt-2 flex justify-around">
+                                        <label><input type="radio" name="depression1" value="0" required
+                                                class="form-radio text-blue-600"> Not at all</label>
+                                        <label><input type="radio" name="depression1" value="1"
+                                                class="form-radio text-blue-600"> Several days</label>
+                                        <label><input type="radio" name="depression1" value="2"
+                                                class="form-radio text-blue-600"> More than half the days</label>
+                                        <label><input type="radio" name="depression1" value="3"
+                                                class="form-radio text-blue-600"> Nearly every day</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700">4. Feeling down, depressed,
+                                        or hopeless?</label>
+                                    <div class="mt-2 flex justify-around">
+                                        <label><input type="radio" name="depression2" value="0" required
+                                                class="form-radio text-blue-600"> Not at all</label>
+                                        <label><input type="radio" name="depression2" value="1"
+                                                class="form-radio text-blue-600"> Several days</label>
+                                        <label><input type="radio" name="depression2" value="2"
+                                                class="form-radio text-blue-600"> More than half the days</label>
+                                        <label><input type="radio" name="depression2" value="3"
+                                                class="form-radio text-blue-600"> Nearly every day</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-100 p-4 rounded-lg shadow-inner">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">5. How would you rate your
+                                current level of academic stress?</label>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs">Low</span>
+                                <input type="range" name="academic_stress" min="1" max="5" value="3" required
+                                    class="w-full mx-4 h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer">
+                                <span class="text-xs">High</span>
+                            </div>
+                            <div id="stress-value" class="text-center mt-2 text-blue-600 font-bold">3</div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-blue-500 text-white font-semibold py-3 rounded-full shadow-lg hover:bg-blue-600 transition-colors">Submit
+                            Assessment</button>
+                    </form>
+                    <div id="assessment-result" class="mt-6 p-6 rounded-xl shadow-lg border-t-4 hidden">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Appointments Page -->
+                <div id="appointments-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-4">Book a Counseling Session</h2>
+                    <p class="text-slate-600 mb-6">Connect with a mental health professional for one-on-one support.
+                    </p>
+                    <div id="counselors-list" class="space-y-4">
+                        <!-- Counselor cards will be dynamically added here -->
+                    </div>
+                    <div id="booking-modal"
+                        class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center p-4 hidden">
+                        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 id="booking-counselor-name" class="font-bold text-xl"></h3>
+                                <button onclick="hideModal()" class="text-gray-500 hover:text-gray-800">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <form id="booking-form" class="space-y-4">
+                                <div class="space-y-1">
+                                    <label for="booking-date" class="font-medium text-slate-700">Select Date</label>
+                                    <input type="date" id="booking-date" required
+                                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="booking-time" class="font-medium text-slate-700">Select Time</label>
+                                    <select id="booking-time" required
+                                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">-- Please select a date first --</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="booking-concerns" class="font-medium text-slate-700">Concerns
+                                        (Optional)</label>
+                                    <textarea id="booking-concerns" rows="3"
+                                        class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        placeholder="Briefly describe your concerns..."></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="w-full bg-blue-500 text-white font-semibold py-3 rounded-full shadow-lg hover:bg-blue-600 transition-colors">Book
+                                    Session</button>
+                            </form>
+                            <div id="booking-status" class="mt-4 hidden text-center"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Page -->
+                <div id="resources-page" class="page-content hidden">
+                    <h2 class="text-2xl font-bold mb-4">Self-Care Resources</h2>
+                    <p class="text-slate-600 mb-6">Explore a variety of tips and exercises to help you manage your
+                        well-being. </p>
+                    <div id="tips-container" class="space-y-4">
+                        <!-- Wellness tips will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Message Modal -->
+            <div id="message-modal"
+                class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center p-4 hidden">
+                <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full">
+                    <h3 id="modal-title" class="font-bold text-xl mb-2"></h3>
+                    <p id="modal-message" class="text-slate-600 mb-4"></p>
+                    <button id="modal-close-btn"
+                        class="w-full bg-blue-500 text-white font-semibold py-3 rounded-full shadow-lg hover:bg-blue-600 transition-colors">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL
+        const API_BASE_URL = 'http://localhost:3000';
+
+        // State management
+        let anonymousId = '';
+        let currentSessionId = null;
+
+        // DOM elements
+        const pages = document.querySelectorAll('.page-content');
+        const navMenu = document.getElementById('nav-menu');
+        const startBtn = document.getElementById('start-btn');
+        const anonIdDisplay = document.getElementById('anonymous-id-display');
+        const pageContainer = document.getElementById('page-container');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatHistory = document.getElementById('chat-history');
+        const assessmentForm = document.getElementById('assessment-form');
+        const assessmentResult = document.getElementById('assessment-result');
+        const counselorsList = document.getElementById('counselors-list');
+        const bookingModal = document.getElementById('booking-modal');
+        const bookingForm = document.getElementById('booking-form');
+        const bookingCounselorName = document.getElementById('booking-counselor-name');
+        const bookingDate = document.getElementById('booking-date');
+        const bookingTime = document.getElementById('booking-time');
+        const bookingStatus = document.getElementById('booking-status');
+        const resourcesContainer = document.getElementById('tips-container');
+        const messageModal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        // Helper functions
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            if (pageId !== 'welcome-page') {
+                navMenu.classList.remove('hidden');
+            } else {
+                navMenu.classList.add('hidden');
+            }
+            window.scrollTo(0, 0); // Scroll to top of the new page
+        }
+
+        function showMessage(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            messageModal.classList.remove('hidden');
+        }
+
+        function hideModal() {
+            bookingModal.classList.add('hidden');
+            messageModal.classList.add('hidden');
+            bookingForm.reset();
+            bookingStatus.classList.add('hidden');
+        }
+
+        // --- API Calls ---
+
+        // Register anonymous user
+        async function registerUser() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({}) // Empty body for anonymous registration
+                });
+                const data = await response.json();
+                if (data.anonymousId) {
+                    anonymousId = data.anonymousId;
+                    anonIdDisplay.textContent = `Your ID: ${anonymousId}`;
+                    showPage('dashboard-page');
+                } else {
+                    showMessage('Registration Error', 'Failed to register user.');
+                }
+            } catch (error) {
+                showMessage('Network Error', 'Could not connect to the backend server.');
+            }
+        }
+
+        // Chat with AI
+        async function sendChatMessage(message) {
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'flex justify-end mb-2';
+            userMessageDiv.innerHTML = `<div class="bg-blue-500 text-white p-3 rounded-xl rounded-br-none shadow-md max-w-xs">${message}</div>`;
+            chatHistory.appendChild(userMessageDiv);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/chat/message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, anonymousId, sessionId: currentSessionId })
+                });
+                const data = await response.json();
+
+                if (data.response) {
+                    currentSessionId = data.sessionId;
+                    const aiMessageDiv = document.createElement('div');
+                    aiMessageDiv.className = 'flex justify-start mb-2';
+                    aiMessageDiv.innerHTML = `<div class="bg-slate-200 text-slate-800 p-3 rounded-xl rounded-bl-none shadow-md max-w-xs">${data.response}</div>`;
+                    chatHistory.appendChild(aiMessageDiv);
+                    chatHistory.scrollTop = chatHistory.scrollHeight;
+                } else {
+                    showMessage('Chat Error', data.error || 'Failed to get a response from the AI.');
+                }
+            } catch (error) {
+                showMessage('Network Error', 'Could not send message. Please check the server connection.');
+            }
+        }
+
+        // Submit assessment
+        async function submitAssessment(event) {
+            event.preventDefault();
+            const form = event.target;
+            const responses = {};
+            new FormData(form).forEach((value, key) => responses[key] = value);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/assessment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ responses, anonymousId })
+                });
+                const data = await response.json();
+
+                if (data.riskLevel) {
+                    let resultHtml = `<h3 class="font-bold text-lg mb-2">Assessment Results</h3>`;
+                    resultHtml += `<p class="mb-4">Your current risk level is: <span class="font-bold text-${data.riskLevel === 'high' || data.riskLevel === 'crisis' ? 'red' : data.riskLevel === 'moderate' ? 'yellow' : 'green'}-500">${data.riskLevel.toUpperCase()}</span></p>`;
+                    resultHtml += `<p class="font-semibold mt-4">Recommendations:</p>`;
+                    resultHtml += `<ul class="list-disc list-inside space-y-1 mt-2">`;
+                    data.recommendations.forEach(rec => {
+                        resultHtml += `<li>${rec}</li>`;
+                    });
+                    resultHtml += `</ul>`;
+
+                    assessmentResult.innerHTML = resultHtml;
+                    assessmentResult.classList.remove('hidden');
+                } else {
+                    showMessage('Assessment Error', data.error || 'Failed to submit assessment.');
+                }
+            } catch (error) {
+                showMessage('Network Error', 'Could not submit assessment. Please check the server connection.');
+            }
+        }
+
+        // Fetch and display counselors
+        async function fetchCounselors() {
+            counselorsList.innerHTML = '<div class="text-center text-slate-500">Loading counselors...</div>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/counselors`);
+                const counselors = await response.json();
+
+                if (counselors.length > 0) {
+                    counselorsList.innerHTML = '';
+                    counselors.forEach(counselor => {
+                        const card = document.createElement('div');
+                        card.className = 'counselor-card bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105 cursor-pointer';
+                        card.dataset.counselorId = counselor.counselorId;
+                        card.innerHTML = `
+                            <h3 class="font-semibold text-lg">${counselor.name}</h3>
+                            <p class="text-sm text-slate-500">${counselor.title}</p>
+                            <p class="mt-2 text-sm">Specialization: ${counselor.specialization.join(', ')}</p>
+                            <p class="text-sm">Experience: ${counselor.experience} years</p>
+                            <p class="text-sm">Languages: ${counselor.languages.join(', ')}</p>
+                        `;
+                        card.addEventListener('click', () => openBookingModal(counselor));
+                        counselorsList.appendChild(card);
+                    });
+                } else {
+                    counselorsList.innerHTML = '<div class="text-center text-slate-500">No counselors available at the moment.</div>';
+                }
+            } catch (error) {
+                counselorsList.innerHTML = '<div class="text-center text-red-500">Failed to load counselors. Please check the server.</div>';
+            }
+        }
+
+        // Fetch and display wellness tips
+        async function fetchWellnessTips() {
+            resourcesContainer.innerHTML = '<div class="text-center text-slate-500">Loading tips...</div>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/wellness-tips`);
+                const tips = await response.json();
+
+                if (tips.length > 0) {
+                    resourcesContainer.innerHTML = '';
+                    tips.forEach(tip => {
+                        const tipCard = document.createElement('div');
+                        tipCard.className = 'bg-white p-6 rounded-xl shadow-md transition-transform hover:scale-105';
+                        tipCard.innerHTML = `
+                            <h3 class="font-semibold text-lg">${tip.title}</h3>
+                            <p class="text-sm text-slate-500 mt-1">Category: ${tip.category}</p>
+                            <p class="mt-2 text-slate-700">${tip.content}</p>
+                        `;
+                        resourcesContainer.appendChild(tipCard);
+                    });
+                } else {
+                    resourcesContainer.innerHTML = '<div class="text-center text-slate-500">No tips available.</div>';
+                }
+            } catch (error) {
+                resourcesContainer.innerHTML = '<div class="text-center text-red-500">Failed to load wellness tips.</div>';
+            }
+        }
+
+        // --- Event Listeners and Logic ---
+        startBtn.addEventListener('click', registerUser);
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const targetPage = e.target.dataset.target;
+                showPage(`${targetPage}-page`);
+                if (targetPage === 'appointments') {
+                    fetchCounselors();
+                }
+                if (targetPage === 'resources') {
+                    fetchWellnessTips();
+                }
+            });
+        });
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (message) {
+                sendChatMessage(message);
+                chatInput.value = '';
+            }
+        });
+
+        assessmentForm.addEventListener('submit', submitAssessment);
+
+        // Booking modal logic
+        let selectedCounselorId = null;
+        function openBookingModal(counselor) {
+            selectedCounselorId = counselor.counselorId;
+            bookingCounselorName.textContent = `Book with ${counselor.name}`;
+            bookingModal.classList.remove('hidden');
+            bookingTime.innerHTML = '<option value="">-- Select date first --</option>'; // Clear times
+        }
+
+        bookingDate.addEventListener('change', async (e) => {
+            const date = e.target.value;
+            bookingTime.innerHTML = '<option value="">Loading slots...</option>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/appointments/availability/${selectedCounselorId}/${date}`);
+                const data = await response.json();
+
+                if (data.availableSlots && data.availableSlots.length > 0) {
+                    bookingTime.innerHTML = '<option value="">Select a time</option>';
+                    data.availableSlots.forEach(slot => {
+                        const option = document.createElement('option');
+                        option.value = slot;
+                        option.textContent = slot;
+                        bookingTime.appendChild(option);
+                    });
+                } else {
+                    bookingTime.innerHTML = '<option value="">No slots available on this date</option>';
+                }
+            } catch (error) {
+                bookingTime.innerHTML = '<option value="">Failed to load slots</option>';
+            }
+        });
+
+        bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(bookingForm);
+            const bookingData = {
+                counselorId: selectedCounselorId,
+                date: formData.get('date'),
+                time: formData.get('time'),
+                concerns: formData.get('concerns'),
+                anonymousId: anonymousId
+            };
+
+            bookingStatus.textContent = 'Booking...';
+            bookingStatus.classList.remove('hidden', 'text-green-500', 'text-red-500');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/appointments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    bookingStatus.textContent = `Success! Confirmation code: ${data.confirmationCode}`;
+                    bookingStatus.classList.add('text-green-500');
+                    // Reset form after a short delay
+                    setTimeout(hideModal, 3000);
+                } else {
+                    bookingStatus.textContent = data.error || 'Booking failed.';
+                    bookingStatus.classList.add('text-red-500');
+                }
+            } catch (error) {
+                bookingStatus.textContent = 'Network error. Please try again.';
+                bookingStatus.classList.add('text-red-500');
+
+            }
+        });
+
+        modalCloseBtn.addEventListener('click', hideModal);
+
+        // Update stress slider value
+        const academicStressSlider = document.querySelector('input[name="academic_stress"]');
+        if (academicStressSlider) {
+            academicStressSlider.addEventListener('input', (e) => {
+                document.getElementById('stress-value').textContent = e.target.value;
+            });
+        }
+    </script>

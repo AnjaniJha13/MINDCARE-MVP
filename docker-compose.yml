@@ -1,0 +1,77 @@
+# docker-compose.yml - Complete Development Environment
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: mindcare-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: mindcare123
+      MONGO_INITDB_DATABASE: mindcare
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - mindcare-network
+
+  # Redis for Session Management (Optional)
+  redis:
+    image: redis:7.2-alpine
+    container_name: mindcare-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mindcare-network
+
+  # Backend API
+  backend:
+    build: .
+    container_name: mindcare-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      MONGODB_URI: mongodb://admin:mindcare123@mongodb:27017/mindcare?authSource=admin
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: mindcare-super-secret-jwt-key-change-in-production
+      CORS_ORIGIN: http://localhost:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - mindcare-network
+
+  # Frontend (Optional - if you want to serve frontend)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mindcare-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - mindcare-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  mindcare-network:
+    driver: bridge
